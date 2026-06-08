@@ -1,0 +1,366 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #e8eaf0;
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Inter, sans-serif;
+  background:
+    radial-gradient(1100px 700px at 12% -10%, rgba(58, 84, 140, 0.22), transparent 60%),
+    radial-gradient(900px 600px at 100% 0%, rgba(118, 86, 162, 0.18), transparent 55%),
+    radial-gradient(800px 800px at 50% 120%, rgba(38, 120, 130, 0.16), transparent 60%),
+    #06080c;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 18px;
+}
+
+.panel {
+  width: min(100%, 460px);
+  display: grid;
+  gap: 22px;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.panel-head {
+  display: grid;
+  gap: 8px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #8b93a7;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  color: #f3f5fa;
+}
+
+/* Premium black-card visual (decorative only — never shows the typed number). */
+.card-visual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.586 / 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 16px;
+  color: #e9ebf1;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent 42%),
+    linear-gradient(160deg, #23262d 0%, #0c0d11 55%, #181a20 100%);
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: box-shadow 0.35s ease;
+}
+
+.card-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.08) 47%,
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.card-visual--valid {
+  box-shadow:
+    0 18px 50px rgba(46, 160, 107, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgba(110, 214, 170, 0.45);
+}
+
+.card-visual--invalid {
+  box-shadow:
+    0 18px 50px rgba(214, 170, 90, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgba(230, 190, 110, 0.42);
+}
+
+.card-visual--error {
+  box-shadow:
+    0 18px 50px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgba(220, 130, 130, 0.4);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-brand {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #cfd3dd;
+}
+
+.card-tag {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0b0c0f;
+  background: linear-gradient(180deg, #e9dcb4, #caa86a);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.card-chip {
+  position: relative;
+  width: 46px;
+  height: 34px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #e7d6a6, #b78f50);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.card-chip::before {
+  content: "";
+  position: absolute;
+  inset: 6px 5px;
+  border-radius: 3px;
+  background-image:
+    linear-gradient(rgba(120, 92, 45, 0.85) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 92, 45, 0.85) 1px, transparent 1px);
+  background-size: 100% 9px, 14px 100%;
+  opacity: 0.55;
+}
+
+.card-number-row {
+  position: relative;
+  min-height: 36px;
+  /* Reserve space at the top-right so wrapped digits never slide under the toggle. */
+  padding-right: 44px;
+}
+
+.card-number {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 14px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 1.05rem;
+}
+
+.card-number__group {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.card-eye {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: rgba(233, 235, 241, 0.78);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card-eye:hover {
+  color: #f3f5fa;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.card-eye:focus-visible {
+  outline: 2px solid rgba(143, 183, 255, 0.8);
+  outline-offset: 2px;
+}
+
+.card-dot {
+  transition:
+    color 0.2s ease,
+    opacity 0.2s ease,
+    text-shadow 0.2s ease;
+}
+
+.card-dot--filled {
+  color: rgba(245, 247, 251, 0.95);
+  text-shadow: 0 0 10px rgba(180, 200, 255, 0.25);
+}
+
+.card-dot--empty {
+  color: rgba(244, 246, 250, 0.26);
+}
+
+.card-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.card-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8b93a7;
+}
+
+.card-valid {
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: #b7bccb;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.form label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #aab2c4;
+}
+
+.form input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  color: #f1f3f8;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.form input::placeholder {
+  color: rgba(255, 255, 255, 0.32);
+  letter-spacing: 0.08em;
+}
+
+.form input:focus {
+  outline: none;
+  border-color: rgba(143, 183, 255, 0.7);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.form input:focus-visible {
+  outline: 2px solid rgba(143, 183, 255, 0.75);
+  outline-offset: 2px;
+}
+
+.form button {
+  min-height: 50px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #15171c;
+  font-weight: 700;
+  background: linear-gradient(180deg, #fbfaf6, #e4ddcd);
+  transition:
+    transform 0.15s ease,
+    filter 0.2s ease;
+}
+
+.form button:hover:not(:disabled) {
+  filter: brightness(1.03);
+  transform: translateY(-1px);
+}
+
+.form button:focus-visible {
+  outline: 2px solid rgba(143, 183, 255, 0.8);
+  outline-offset: 2px;
+}
+
+.form button:disabled {
+  cursor: not-allowed;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.result {
+  min-height: 24px;
+}
+
+.result-msg {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.result-msg--valid {
+  color: #8ce6b6;
+  background: rgba(46, 160, 107, 0.14);
+  border-color: rgba(46, 160, 107, 0.32);
+}
+
+.result-msg--invalid {
+  color: #f0cf95;
+  background: rgba(217, 164, 74, 0.13);
+  border-color: rgba(217, 164, 74, 0.32);
+}
+
+.result-msg--error {
+  color: #f0aeae;
+  background: rgba(214, 90, 90, 0.13);
+  border-color: rgba(214, 90, 90, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

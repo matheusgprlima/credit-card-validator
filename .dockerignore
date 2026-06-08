@@ -1,0 +1,7 @@
+node_modules
+coverage
+dist
+apps/*/dist
+.git
+.env
+README.md

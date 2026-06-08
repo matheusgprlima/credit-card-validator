@@ -1,0 +1,18 @@
+{
+  "name": "credit-card-validator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --parallel --filter @credit-card-validator/api --filter @credit-card-validator/web dev",
+    "dev:api": "pnpm --filter @credit-card-validator/api dev",
+    "dev:web": "pnpm --filter @credit-card-validator/web dev",
+    "test": "pnpm -r test",
+    "test:api": "pnpm --filter @credit-card-validator/api test",
+    "test:web": "pnpm --filter @credit-card-validator/web test",
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm -r build",
+    "start": "NODE_ENV=production STATIC_DIR=apps/web/dist node apps/api/dist/server.js"
+  },
+  "packageManager": "pnpm@10.12.1"
+}
