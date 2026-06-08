@@ -12,7 +12,7 @@
     "test:web": "pnpm --filter @credit-card-validator/web test",
     "typecheck": "pnpm -r typecheck",
     "build": "pnpm -r build",
-    "start": "NODE_ENV=production STATIC_DIR=apps/web/dist node apps/api/dist/server.js"
+    "start": "NODE_ENV=production node apps/api/dist/server.js"
   },
   "packageManager": "pnpm@10.12.1"
 }

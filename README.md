@@ -39,7 +39,7 @@ pnpm start
 
 ## Deploy to Railway
 
-This app is designed to deploy as one Railway service using the root `Dockerfile`.
+This app deploys as one Railway service using the root `Dockerfile`. `railway.json` pins the Dockerfile builder and the `/health` healthcheck, so no dashboard configuration is required.
 
 Required behavior:
 
@@ -47,7 +47,9 @@ Required behavior:
 - `GET /health` → health check
 - `POST /api/validate-card` → validation API
 
-No database or secrets are required. The server uses Railway's `PORT` environment variable and binds to `0.0.0.0`. Set the Railway healthcheck path to `/health`.
+In production the Docker build compiles the web app and Fastify serves it from `apps/web/dist` (overridable via `STATIC_DIR`). `/api/*` and `/health` stay API-only; any other route falls back to the React `index.html`.
+
+No database or secrets are required. The server uses Railway's `PORT` environment variable and binds to `0.0.0.0`.
 
 ## API
 
